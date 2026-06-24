@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages | SANUAJA SPA - Luxury Wellness Packages</title>
+    <meta name="description" content="Choose from our luxury wellness packages at SANUAJA SPA. Bronze, Silver, and Gold packages with authentic Ayurvedic treatments.">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        /* =========================================
+           PACKAGES HERO
+        ========================================= */
+        .packages-hero {
+            height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .packages-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            animation: heroZoom 20s infinite alternate ease-in-out;
+        }
+
+        .packages-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(11,11,11,0.5), rgba(11,11,11,0.9));
+        }
+
+        /* =========================================
+           PRICING CARDS (3D Tilt & Glassmorphism)
+        ========================================= */
+        .pricing-section {
+            padding: 120px 5%;
+            background: var(--black);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+            perspective: 1000px;
+        }
+
+        .pricing-card {
+            background: var(--dark);
+            border: 1px solid #222;
+            border-radius: 25px;
+            padding: 50px 35px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .pricing-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 25px 50px rgba(200, 164, 109, 0.2);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--dark), rgba(200, 164, 109, 0.05));
+            border-color: var(--gold);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(200, 164, 109, 0.15);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-tier {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .pricing-duration {
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-size: 15px;
+            transition: var(--transition-fast);
+        }
+
+        .pricing-features-list li:hover {
+            padding-left: 8px;
+            border-color: var(--gold);
+        }
+
+        .pricing-features-list li i {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .pricing-price {
+            font-family: var(--font-heading);
+            font-size: 56px;
+            color: var(--white);
+            margin: 30px 0;
+            font-weight: 700;
+        }
+
+        .pricing-price span {
+            font-size: 18px;
+            color: var(--gray);
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+
+        .pricing-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .pricing-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(200, 164, 109, 0.3);
+        }
+
+        .pricing-card.featured .pricing-btn {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .pricing-card.featured .pricing-btn:hover {
+            background: var(--gold-light);
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           PACKAGE INCLUDES (Animated Icons)
+        ========================================= */
+        .includes-section {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .includes-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .include-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--black);
+            border: 1px solid #222;
+            border-radius: 15px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .include-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .include-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(200, 164, 109, 0.1);
+        }
+
+        .include-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        .include-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .include-item:hover .include-icon {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .include-item h3 {
+            font-size: 16px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .include-item p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* =========================================
+           WHY CHOOSE US (Hover Cards)
+        ========================================= */
+        .why-section {
+            padding: 120px 5%;
+            background: var(--black);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .why-card {
+            background: var(--dark);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(200, 164, 109, 0.1);
+        }
+
+        .why-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .why-card:hover .why-icon {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .why-card h3 {
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           CTA SECTION
+        ========================================= */
+        .cta-section {
+            padding: 100px 5%;
+            background: var(--black);
+            text-align: center;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 992px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-15px);
+            }
+
+            .includes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .includes-grid, .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-price {
+                font-size: 42px;
+            }
+
+            .pricing-tier {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo">SANUAJA</a>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="treatment.html">Treatments</a>
+            <a href="program.html">Programs</a>
+            <a href="packages.html" class="active">Packages</a>
+            <a href="contact.html" class="btn-primary">Book Now</a>
+        </nav>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================
+             PACKAGES HERO
+        ========================================= -->
+        <section class="packages-hero">
+            <div class="packages-hero-bg"></div>
+            <div class="packages-hero-overlay"></div>
+            <div style="position: relative; z-index: 3; max-width: 800px; padding: 0 20px;">
+                <span class="section-subtitle reveal">Luxury Wellness Packages</span>
+                <h1 class="reveal delay-1" style="font-size: clamp(40px, 6vw, 72px); color: var(--white); margin: 20px 0;">Choose Your <br><span style="color: var(--gold);">Perfect Package</span></h1>
+                <p class="reveal delay-2" style="font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 30px;">Comprehensive wellness packages designed for complete transformation and rejuvenation.</p>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PRICING CARDS
+        ========================================= -->
+        <section class="pricing-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Our Packages</span>
+                <h2 class="section-title reveal delay-1">Select Your Journey</h2>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Bronze Package -->
+                <div class="pricing-card reveal-scale delay-1">
+                    <div class="pricing-tier">Bronze</div>
+                    <div class="pricing-duration">3 Days / 2 Nights</div>
+                    
+                    <ul class="pricing-features-list">
+                        <li><i class="fa-solid fa-check"></i> Standard Treatments</li>
+                        <li><i class="fa-solid fa-check"></i> Accommodation</li>
+                        <li><i class="fa-solid fa-check"></i> Healthy Meals</li>
+                        <li><i class="fa-solid fa-check"></i> Wellness Activities</li>
+                        <li><i class="fa-solid fa-check"></i> Airport Transfers</li>
+                    </ul>
+
+                    <div class="pricing-price">$350 <span>/ person</span></div>
+
+                    <a href="contact.html" class="pricing-btn">Book Now</a>
+                </div>
+
+                <!-- Silver Package (Featured) -->
+                <div class="pricing-card featured reveal-scale delay-2">
+                    <span class="pricing-badge">Most Popular</span>
+                    <div class="pricing-tier">Silver</div>
+                    <div class="pricing-duration">7 Days / 6 Nights</div>
+                    
+                    <ul class="pricing-features-list">
+                        <li><i class="fa-solid fa-check"></i> Standard Treatments</li>
+                        <li><i class="fa-solid fa-check"></i> Premium Accommodation</li>
+                        <li><i class="fa-solid fa-check"></i> All Organic Meals</li>
+                        <li><i class="fa-solid fa-check"></i> Daily Yoga & Meditation</li>
+                        <li><i class="fa-solid fa-check"></i> Airport Transfers</li>
+                        <li><i class="fa-solid fa-check"></i> Doctor Consultation</li>
+                    </ul>
+
+                    <div class="pricing-price">$750 <span>/ person</span></div>
+
+                    <a href="contact.html" class="pricing-btn">Book Now</a>
+                </div>
+
+                <!-- Gold Package -->
+                <div class="pricing-card reveal-scale delay-3">
+                    <div class="pricing-tier">Gold</div>
+                    <div class="pricing-duration">14 Days / 13 Nights</div>
+                    
+                    <ul class="pricing-features-list">
+                        <li><i class="fa-solid fa-check"></i> Premium Treatments</li>
+                        <li><i class="fa-solid fa-check"></i> Luxury Suite</li>
+                        <li><i class="fa-solid fa-check"></i> Personalized Diet</li>
+                        <li><i class="fa-solid fa-check"></i> Private Yoga Sessions</li>
+                        <li><i class="fa-solid fa-check"></i> 24/7 Personal Care</li>
+                        <li><i class="fa-solid fa-check"></i> Panchakarma Therapy</li>
+                    </ul>
+
+                    <div class="pricing-price">$1400 <span>/ person</span></div>
+
+                    <a href="contact.html" class="pricing-btn">Book Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PACKAGE INCLUDES
+        ========================================= -->
+        <section class="includes-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">What's Included</span>
+                <h2 class="section-title reveal delay-1">Package Includes</h2>
+            </div>
+
+            <div class="includes-grid">
+                <div class="include-item reveal-scale delay-1">
+                    <div class="include-icon"><i class="fa-solid fa-hotel"></i></div>
+                    <h3>Accommodation</h3>
+                    <p>Luxury rooms & suites</p>
+                </div>
+                <div class="include-item reveal-scale delay-2">
+                    <div class="include-icon"><i class="fa-solid fa-spa"></i></div>
+                    <h3>Ayurvedic Treatments</h3>
+                    <p>Daily personalized therapies</p>
+                </div>
+                <div class="include-item reveal-scale delay-3">
+                    <div class="include-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Healthy Meals</h3>
+                    <p>Organic & nutritious food</p>
+                </div>
+                <div class="include-item reveal-scale delay-4">
+                    <div class="include-icon"><i class="fa-solid fa-person-walking"></i></div>
+                    <h3>Wellness Activities</h3>
+                    <p>Yoga & meditation</p>
+                </div>
+                <div class="include-item reveal-scale delay-4">
+                    <div class="include-icon"><i class="fa-solid fa-car"></i></div>
+                    <h3>Airport Transfers</h3>
+                    <p>Comfortable transportation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             WHY CHOOSE US
+        ========================================= -->
+        <section class="why-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">The SANUAJA Difference</span>
+                <h2 class="section-title reveal delay-1">Why Choose Our Packages</h2>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal-scale delay-1">
+                    <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>Competitive pricing with no hidden costs</p>
+                </div>
+                <div class="why-card reveal-scale delay-2">
+                    <div class="why-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <h3>Personalized Care</h3>
+                    <p>Treatments tailored to your unique needs</p>
+                </div>
+                <div class="why-card reveal-scale delay-3">
+                    <div class="why-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Luxurious Stay</h3>
+                    <p>Premium accommodations & facilities</p>
+                </div>
+                <div class="why-card reveal-scale delay-4">
+                    <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Expert Support</h3>
+                    <p>24/7 assistance from our team</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             CTA SECTION
+        ========================================= -->
+        <section class="cta-section">
+            <div class="reveal">
+                <span class="section-subtitle">Begin Your Wellness Journey</span>
+                <h2 class="section-title" style="margin-bottom: 30px;">Ready to Transform Your Life?</h2>
+                <a href="contact.html" class="btn-primary">Book Your Experience</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">SANUAJA</a>
+                <p>A sanctuary of wellness where ancient Ayurvedic wisdom meets world-class luxury hospitality.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="treatment.html">Treatments</a></li>
+                    <li><a href="program.html">Programs</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+123456789"><i class="fa-solid fa-phone" style="margin-right: 8px; color: var(--gold);"></i> +123 456 789</a></li>
+                    <li><a href="mailto:info@sanuja.com"><i class="fa-solid fa-envelope" style="margin-right: 8px; color: var(--gold);"></i> info@sanuja.com</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot" style="margin-right: 8px; color: var(--gold);"></i> Serenity Valley</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SANUAJA SPA. All rights reserved. Designed with <i class="fa-solid fa-heart" style="color: var(--gold);"></i> for your wellness.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Scroll Reveal Animations
+        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // 3D Tilt Effect for Pricing Cards
+        const pricingCards = document.querySelectorAll('.pricing-card');
+        
+        pricingCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 25;
+                const rotateY = (centerX - x) / 25;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                if (card.classList.contains('featured')) {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1.05)';
+                } else {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

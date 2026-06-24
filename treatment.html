@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatments | SANUAJA SPA - Ancient Healing Rituals</title>
+    <meta name="description" content="Explore authentic Ayurvedic treatments at SANUAJA SPA. From Abhyanga to Panchakarma, experience ancient healing rituals.">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        /* =========================================
+           TREATMENTS HERO
+        ========================================= */
+        .treatments-hero {
+            height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .treatments-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            animation: heroZoom 20s infinite alternate ease-in-out;
+        }
+
+        .treatments-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(11,11,11,0.5), rgba(11,11,11,0.9));
+        }
+
+        /* =========================================
+           TREATMENT CATEGORIES (Interactive Pills)
+        ========================================= */
+        .categories-section {
+            padding: 100px 5%;
+            background: var(--black);
+            text-align: center;
+        }
+
+        .categories-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 50px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category-pill {
+            background: var(--dark);
+            border: 1px solid #222;
+            padding: 20px 35px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-pill::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .category-pill:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(200, 164, 109, 0.2);
+        }
+
+        .category-pill:hover::before {
+            opacity: 0.1;
+        }
+
+        .category-pill i {
+            font-size: 24px;
+            color: var(--gold);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition-smooth);
+        }
+
+        .category-pill span {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-pill:hover i {
+            transform: rotate(15deg) scale(1.2);
+        }
+
+        /* =========================================
+           POPULAR TREATMENTS (3D Tilt Cards)
+        ========================================= */
+        .popular-section {
+            padding: 100px 5%;
+            background: var(--dark);
+        }
+
+        .treatments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+            perspective: 1000px;
+        }
+
+        .treatment-card {
+            background: var(--black);
+            border: 1px solid #222;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(200, 164, 109, 0.15);
+        }
+
+        .treatment-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .treatment-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .treatment-card:hover .treatment-image img {
+            transform: scale(1.15);
+        }
+
+        .treatment-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .treatment-content {
+            padding: 30px;
+        }
+
+        .treatment-content h3 {
+            font-size: 22px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .treatment-subtitle {
+            color: var(--gold);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .treatment-content p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .treatment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        .treatment-duration {
+            color: var(--gray);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .treatment-duration i {
+            color: var(--gold);
+        }
+
+        .treatment-link {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .treatment-link:hover {
+            gap: 10px;
+        }
+
+        /* =========================================
+           TREATMENT EXPERIENCE (Split Layout)
+        ========================================= */
+        .experience-section {
+            padding: 120px 5%;
+            background: var(--black);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .experience-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .experience-image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .experience-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .experience-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .experience-image-wrapper:hover::after {
+            opacity: 1;
+        }
+
+        .experience-content h2 {
+            font-size: 42px;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition-fast);
+        }
+
+        .experience-list li:hover {
+            padding-left: 10px;
+            border-color: var(--gold);
+        }
+
+        .experience-list li i {
+            width: 40px;
+            height: 40px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 16px;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .experience-list li:hover i {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(360deg);
+        }
+
+        .experience-list li div h4 {
+            font-family: var(--font-body);
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .experience-list li div p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           FAQ ACCORDION
+        ========================================= */
+        .faq-section {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            background: var(--black);
+            border: 1px solid #222;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(200, 164, 109, 0.3);
+        }
+
+        .faq-item.active {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(200, 164, 109, 0.1);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: rgba(200, 164, 109, 0.05);
+        }
+
+        .faq-question h4 {
+            font-family: var(--font-body);
+            font-size: 17px;
+            color: var(--white);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .faq-icon {
+            width: 35px;
+            height: 35px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 14px;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 30px 25px;
+        }
+
+        .faq-answer p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           CTA SECTION
+        ========================================= */
+        .cta-section {
+            padding: 100px 5%;
+            background: var(--black);
+            text-align: center;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 992px) {
+            .experience-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .experience-image-wrapper img {
+                height: 350px;
+            }
+
+            .categories-pills {
+                gap: 12px;
+            }
+
+            .category-pill {
+                padding: 15px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .treatments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-pill span {
+                font-size: 13px;
+            }
+
+            .experience-content h2 {
+                font-size: 32px;
+            }
+
+            .faq-question {
+                padding: 20px;
+            }
+
+            .faq-question h4 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo">SANUAJA</a>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="treatment.html" class="active">Treatments</a>
+            <a href="program.html">Programs</a>
+            <a href="packages.html">Packages</a>
+            <a href="contact.html" class="btn-primary">Book Now</a>
+        </nav>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================
+             TREATMENTS HERO
+        ========================================= -->
+        <section class="treatments-hero">
+            <div class="treatments-hero-bg"></div>
+            <div class="treatments-hero-overlay"></div>
+            <div style="position: relative; z-index: 3; max-width: 800px; padding: 0 20px;">
+                <span class="section-subtitle reveal">Ancient Healing Rituals</span>
+                <h1 class="reveal delay-1" style="font-size: clamp(40px, 6vw, 72px); color: var(--white); margin: 20px 0;">Discover Our <br><span style="color: var(--gold);">Signature Treatments</span></h1>
+                <p class="reveal delay-2" style="font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 30px;">Experience the transformative power of authentic Ayurvedic therapies.</p>
+            </div>
+        </section>
+
+        <!-- =========================================
+             TREATMENT CATEGORIES
+        ========================================= -->
+        <section class="categories-section">
+            <div>
+                <span class="section-subtitle reveal">Explore By Category</span>
+                <h2 class="section-title reveal delay-1">Treatment Categories</h2>
+            </div>
+
+            <div class="categories-pills">
+                <div class="category-pill reveal-scale delay-1">
+                    <i class="fa-solid fa-spa"></i>
+                    <span>Ayurveda Rituals</span>
+                </div>
+                <div class="category-pill reveal-scale delay-2">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>Wellness Rituals</span>
+                </div>
+                <div class="category-pill reveal-scale delay-3">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Beauty Rituals</span>
+                </div>
+                <div class="category-pill reveal-scale delay-4">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Detox Rituals</span>
+                </div>
+                <div class="category-pill reveal-scale delay-4">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Couples Rituals</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             POPULAR TREATMENTS
+        ========================================= -->
+        <section class="popular-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Most Requested</span>
+                <h2 class="section-title reveal delay-1">Popular Treatments</h2>
+            </div>
+
+            <div class="treatments-grid">
+                <!-- Card 1 -->
+                <div class="treatment-card reveal-scale delay-1">
+                    <div class="treatment-image">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Abhyanga">
+                        <span class="treatment-badge">Signature</span>
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Abhyanga</h3>
+                        <p class="treatment-subtitle">Full Body Massage</p>
+                        <p>Traditional warm oil massage that nourishes tissues, improves circulation, and promotes deep relaxation.</p>
+                        <div class="treatment-footer">
+                            <span class="treatment-duration"><i class="fa-regular fa-clock"></i> 60-90 min</span>
+                            <a href="#" class="treatment-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="treatment-card reveal-scale delay-2">
+                    <div class="treatment-image">
+                        <img src="https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=800&q=80" alt="Shirodhara">
+                        <span class="treatment-badge">Premium</span>
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Shirodhara</h3>
+                        <p class="treatment-subtitle">Stress Relief Therapy</p>
+                        <p>Continuous stream of warm oil on the forehead to calm the mind, relieve stress, and enhance mental clarity.</p>
+                        <div class="treatment-footer">
+                            <span class="treatment-duration"><i class="fa-regular fa-clock"></i> 45-60 min</span>
+                            <a href="#" class="treatment-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="treatment-card reveal-scale delay-3">
+                    <div class="treatment-image">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Herbal Steam">
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Herbal Steam</h3>
+                        <p class="treatment-subtitle">Detox Therapy</p>
+                        <p>Medicated herbal steam that opens pores, eliminates toxins, and rejuvenates the body from within.</p>
+                        <div class="treatment-footer">
+                            <span class="treatment-duration"><i class="fa-regular fa-clock"></i> 30-45 min</span>
+                            <a href="#" class="treatment-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="treatment-card reveal-scale delay-1">
+                    <div class="treatment-image">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Panchakarma">
+                        <span class="treatment-badge">Intensive</span>
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Panchakarma</h3>
+                        <p class="treatment-subtitle">Cleansing Therapy</p>
+                        <p>Comprehensive five-step detoxification process that purifies the body and restores natural balance.</p>
+                        <div class="treatment-footer">
+                            <span class="treatment-duration"><i class="fa-regular fa-clock"></i> 7-21 days</span>
+                            <a href="#" class="treatment-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="treatment-card reveal-scale delay-2">
+                    <div class="treatment-image">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Foot Reflexology">
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Foot Reflexology</h3>
+                        <p class="treatment-subtitle">Relaxation</p>
+                        <p>Targeted pressure point therapy on the feet that relieves tension and promotes overall well-being.</p>
+                        <div class="treatment-footer">
+                            <span class="treatment-duration"><i class="fa-regular fa-clock"></i> 45 min</span>
+                            <a href="#" class="treatment-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="treatment-card reveal-scale delay-3">
+                    <div class="treatment-image">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Facial Rejuvenation">
+                        <span class="treatment-badge">Beauty</span>
+                    </div>
+                    <div class="treatment-content">
+                        <h3>Facial Rejuvenation</h3>
+                        <p class="treatment-subtitle">Skin Care</p>
+                        <p>Herbal facial treatment that nourishes the skin, reduces signs of aging, and restores natural glow.</p>
+                        <div class="treatment-footer">
+                            <span class="treatment-duration"><i class="fa-regular fa-clock"></i> 60 min</span>
+                            <a href="#" class="treatment-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             TREATMENT EXPERIENCE
+        ========================================= -->
+        <section class="experience-section">
+            <div class="experience-grid">
+                <div class="experience-image-wrapper reveal-left">
+                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=80" alt="Treatment Experience">
+                </div>
+                <div class="experience-content reveal-right">
+                    <span class="section-subtitle">The SANUAJA Experience</span>
+                    <h2>What Makes Our Treatments Special</h2>
+                    <ul class="experience-list">
+                        <li>
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <div>
+                                <h4>Personalized Consultation</h4>
+                                <p>Every treatment begins with a detailed Dosha assessment.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-leaf"></i>
+                            <div>
+                                <h4>Natural Herbal Products</h4>
+                                <p>100% organic oils and freshly prepared herbal formulations.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-award"></i>
+                            <div>
+                                <h4>Expert Therapists</h4>
+                                <p>Certified professionals trained in traditional Kerala Ayurveda.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-spa"></i>
+                            <div>
+                                <h4>Peaceful Environment</h4>
+                                <p>Luxury treatment rooms designed for complete tranquility.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             FAQ SECTION
+        ========================================= -->
+        <section class="faq-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Common Questions</span>
+                <h2 class="section-title reveal delay-1">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item reveal delay-1">
+                    <div class="faq-question">
+                        <h4>What is Ayurveda?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ayurveda is an ancient healing system that balances the mind, body, and spirit using natural methods. It focuses on prevention and healing through therapies, herbal remedies, diet, and lifestyle practices.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-2">
+                    <div class="faq-question">
+                        <h4>Is it safe?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, our treatments are performed by expert therapists using natural herbal products in a safe, clean environment. All our practitioners are certified and experienced.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-3">
+                    <div class="faq-question">
+                        <h4>How many days should I stay?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend a minimum stay of 3-7 days to fully experience the benefits of our healing rituals. For intensive programs like Panchakarma, 14-21 days is ideal.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-4">
+                    <div class="faq-question">
+                        <h4>Do you provide vegetarian food?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide healthy, customized vegetarian meals suited to your treatment plan and Dosha type. All ingredients are organic and locally sourced.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             CTA SECTION
+        ========================================= -->
+        <section class="cta-section">
+            <div class="reveal">
+                <span class="section-subtitle">Begin Your Wellness Journey</span>
+                <h2 class="section-title" style="margin-bottom: 30px;">Ready to Experience True Healing?</h2>
+                <a href="contact.html" class="btn-primary">Book Your Treatment</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">SANUAJA</a>
+                <p>A sanctuary of wellness where ancient Ayurvedic wisdom meets world-class luxury hospitality.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="treatment.html">Treatments</a></li>
+                    <li><a href="program.html">Programs</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+123456789"><i class="fa-solid fa-phone" style="margin-right: 8px; color: var(--gold);"></i> +123 456 789</a></li>
+                    <li><a href="mailto:info@sanuja.com"><i class="fa-solid fa-envelope" style="margin-right: 8px; color: var(--gold);"></i> info@sanuja.com</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot" style="margin-right: 8px; color: var(--gold);"></i> Serenity Valley</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SANUAJA SPA. All rights reserved. Designed with <i class="fa-solid fa-heart" style="color: var(--gold);"></i> for your wellness.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Scroll Reveal Animations
+        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // 3D Tilt Effect for Treatment Cards
+        const treatmentCards = document.querySelectorAll('.treatment-card');
+        
+        treatmentCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

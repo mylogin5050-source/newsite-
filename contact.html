@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SANUAJA SPA - Get in Touch</title>
+    <meta name="description" content="Contact SANUAJA SPA for bookings, inquiries, and consultations. We're here to help you begin your wellness journey.">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        /* =========================================
+           CONTACT HERO
+        ========================================= */
+        .contact-hero {
+            height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .contact-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            animation: heroZoom 20s infinite alternate ease-in-out;
+        }
+
+        .contact-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(11,11,11,0.5), rgba(11,11,11,0.9));
+        }
+
+        /* =========================================
+           CONTACT INFO & FORM SECTION
+        ========================================= */
+        .contact-section {
+            padding: 120px 5%;
+            background: var(--black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* Contact Info Side */
+        .contact-info {
+            position: sticky;
+            top: 120px;
+        }
+
+        .contact-info h2 {
+            font-size: 42px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--dark);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .info-card:hover {
+            transform: translateX(10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(200, 164, 109, 0.1);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gold);
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .info-card:hover .info-icon {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(360deg);
+        }
+
+        .info-content h4 {
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-content p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Social Media */
+        .social-section {
+            margin-top: 40px;
+        }
+
+        .social-section h3 {
+            font-family: var(--font-body);
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--dark);
+            border: 1px solid #222;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 25px rgba(200, 164, 109, 0.3);
+        }
+
+        /* Contact Form Side */
+        .contact-form-wrapper {
+            background: var(--dark);
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 28px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--black);
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 15px;
+            transition: var(--transition-fast);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(200, 164, 109, 0.1);
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 20px;
+            top: 16px;
+            color: var(--gray);
+            font-size: 15px;
+            pointer-events: none;
+            transition: var(--transition-fast);
+            background: var(--black);
+            padding: 0 5px;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group select:focus ~ label,
+        .form-group select:valid ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(200, 164, 109, 0.3);
+        }
+
+        .submit-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* =========================================
+           MAP SECTION
+        ========================================= */
+        .map-section {
+            padding: 0 5% 120px;
+            background: var(--black);
+        }
+
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #222;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            filter: grayscale(100%) invert(90%) contrast(90%);
+        }
+
+        /* =========================================
+           FAQ SECTION
+        ========================================= */
+        .faq-section {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            background: var(--black);
+            border: 1px solid #222;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(200, 164, 109, 0.3);
+        }
+
+        .faq-item.active {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(200, 164, 109, 0.1);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: rgba(200, 164, 109, 0.05);
+        }
+
+        .faq-question h4 {
+            font-family: var(--font-body);
+            font-size: 17px;
+            color: var(--white);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .faq-icon {
+            width: 35px;
+            height: 35px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 14px;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 30px 25px;
+        }
+
+        .faq-answer p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           CTA SECTION
+        ========================================= */
+        .cta-section {
+            padding: 100px 5%;
+            background: var(--black);
+            text-align: center;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .contact-info {
+                position: static;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-info h2 {
+                font-size: 32px;
+            }
+
+            .contact-form-wrapper {
+                padding: 30px 20px;
+            }
+
+            .contact-form-wrapper h3 {
+                font-size: 24px;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+
+            .faq-question {
+                padding: 20px;
+            }
+
+            .faq-question h4 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo">SANUAJA</a>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="treatment.html">Treatments</a>
+            <a href="program.html">Programs</a>
+            <a href="packages.html">Packages</a>
+            <a href="contact.html" class="btn-primary active">Contact</a>
+        </nav>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================
+             CONTACT HERO
+        ========================================= -->
+        <section class="contact-hero">
+            <div class="contact-hero-bg"></div>
+            <div class="contact-hero-overlay"></div>
+            <div style="position: relative; z-index: 3; max-width: 800px; padding: 0 20px;">
+                <span class="section-subtitle reveal">Get in Touch</span>
+                <h1 class="reveal delay-1" style="font-size: clamp(40px, 6vw, 72px); color: var(--white); margin: 20px 0;">Begin Your <br><span style="color: var(--gold);">Wellness Journey</span></h1>
+                <p class="reveal delay-2" style="font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 30px;">We're here to answer your questions and help you book your perfect wellness experience.</p>
+            </div>
+        </section>
+
+        <!-- =========================================
+             CONTACT INFO & FORM
+        ========================================= -->
+        <section class="contact-section">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info reveal-left">
+                    <span class="section-subtitle">Contact Information</span>
+                    <h2>Let's Start a Conversation</h2>
+                    <p>Have questions about our treatments, programs, or packages? Want to book a consultation? We're here to help you every step of the way.</p>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="info-content">
+                                <h4>Visit Our Spa</h4>
+                                <p>123 Wellness Street, Serenity Valley, CA 90210</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="info-content">
+                                <h4>Call Us</h4>
+                                <p>+1 (234) 567-890</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="info-content">
+                                <h4>Email Us</h4>
+                                <p>info@sanujaspa.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="info-content">
+                                <h4>Opening Hours</h4>
+                                <p>Mon-Fri: 9:00 AM - 8:00 PM<br>Sat-Sun: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-section">
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper reveal-right">
+                    <h3>Send Us a Message</h3>
+                    <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="firstName" placeholder=" " required>
+                                <label for="firstName">First Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="lastName" placeholder=" " required>
+                                <label for="lastName">Last Name</label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" id="email" placeholder=" " required>
+                                <label for="email">Email Address</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="phone" placeholder=" ">
+                                <label for="phone">Phone Number</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <select id="service" required>
+                                <option value="" disabled selected></option>
+                                <option value="consultation">Initial Consultation</option>
+                                <option value="treatment">Treatment Inquiry</option>
+                                <option value="program">Program Information</option>
+                                <option value="package">Package Booking</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label for="service">Select Service</label>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="message" placeholder=" " required></textarea>
+                            <label for="message">Your Message</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             MAP SECTION
+        ========================================= -->
+        <section class="map-section">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-subtitle reveal">Find Us</span>
+                <h2 class="section-title reveal delay-1">Our Location</h2>
+            </div>
+
+            <div class="map-container reveal-scale">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.715!2d-118.406!3d34.073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDA0JzIzLjIiTiAxMTjCsDI0JzIxLjYiVw!5e0!3m2!1sen!2sus!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- =========================================
+             FAQ SECTION
+        ========================================= -->
+        <section class="faq-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Common Questions</span>
+                <h2 class="section-title reveal delay-1">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item reveal delay-1">
+                    <div class="faq-question">
+                        <h4>How do I book a treatment?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can book a treatment through our website contact form, by calling us directly, or by emailing us. We recommend booking at least 2-3 days in advance to secure your preferred time slot.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-2">
+                    <div class="faq-question">
+                        <h4>Do you offer airport transfers?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer complimentary airport transfers for all our package bookings. For individual treatments, airport transfers can be arranged at an additional cost.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-3">
+                    <div class="faq-question">
+                        <h4>What should I bring for my visit?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We provide all necessary robes, towels, and amenities. Just bring comfortable clothing for your arrival and departure. We recommend avoiding heavy meals 2 hours before your treatment.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-4">
+                    <div class="faq-question">
+                        <h4>Can I cancel or reschedule my appointment?</h4>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can cancel or reschedule up to 24 hours before your appointment at no charge. Cancellations within 24 hours may incur a fee. Please contact us as soon as possible if you need to make changes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             CTA SECTION
+        ========================================= -->
+        <section class="cta-section">
+            <div class="reveal">
+                <span class="section-subtitle">Ready to Begin?</span>
+                <h2 class="section-title" style="margin-bottom: 30px;">Your Wellness Journey Awaits</h2>
+                <a href="#contactForm" class="btn-primary">Book Your Experience</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">SANUAJA</a>
+                <p>A sanctuary of wellness where ancient Ayurvedic wisdom meets world-class luxury hospitality.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="treatment.html">Treatments</a></li>
+                    <li><a href="program.html">Programs</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+123456789"><i class="fa-solid fa-phone" style="margin-right: 8px; color: var(--gold);"></i> +123 456 789</a></li>
+                    <li><a href="mailto:info@sanuja.com"><i class="fa-solid fa-envelope" style="margin-right: 8px; color: var(--gold);"></i> info@sanuja.com</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot" style="margin-right: 8px; color: var(--gold);"></i> Serenity Valley</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SANUAJA SPA. All rights reserved. Designed with <i class="fa-solid fa-heart" style="color: var(--gold);"></i> for your wellness.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Scroll Reveal Animations
+        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message (in real app, send to server)
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+            submitBtn.style.background = '#2A5A4C';
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = '';
+                contactForm.reset();
+            }, 3000);
+            
+            console.log('Form submitted:', data);
+        });
+
+        // Smooth scroll to form
+        document.querySelector('a[href="#contactForm"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.contact-form-wrapper').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs | SANUAJA SPA - Transform Your Life</title>
+    <meta name="description" content="Explore our comprehensive wellness programs at SANUAJA SPA. Detox, stress relief, rejuvenation, and weight management programs.">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        /* =========================================
+           PROGRAMS HERO
+        ========================================= */
+        .programs-hero {
+            height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .programs-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            animation: heroZoom 20s infinite alternate ease-in-out;
+        }
+
+        .programs-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(11,11,11,0.5), rgba(11,11,11,0.9));
+        }
+
+        /* =========================================
+           PROGRAMS SECTION (Horizontal Scroll)
+        ========================================= */
+        .programs-section {
+            padding: 120px 5%;
+            background: var(--black);
+            overflow: hidden;
+        }
+
+        .programs-scroll-container {
+            max-width: 1400px;
+            margin: 60px auto 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--dark);
+        }
+
+        .programs-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .programs-scroll-container::-webkit-scrollbar-track {
+            background: var(--dark);
+            border-radius: 10px;
+        }
+
+        .programs-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        .programs-scroll-wrapper {
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+            width: max-content;
+        }
+
+        .program-card {
+            background: var(--dark);
+            border: 1px solid #222;
+            border-radius: 20px;
+            overflow: hidden;
+            min-width: 350px;
+            max-width: 350px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(200, 164, 109, 0.15);
+        }
+
+        .program-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .program-card:hover .program-image img {
+            transform: scale(1.1);
+        }
+
+        .program-duration {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-content h3 {
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .program-content p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .program-link {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
+        }
+
+        .program-link:hover {
+            gap: 12px;
+        }
+
+        /* =========================================
+           PROGRAM INCLUDES (Animated Icons)
+        ========================================= */
+        .includes-section {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .includes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .include-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--black);
+            border: 1px solid #222;
+            border-radius: 15px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .include-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .include-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(200, 164, 109, 0.1);
+        }
+
+        .include-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .include-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .include-item:hover .include-icon {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .include-item h3 {
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .include-item p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           EXPECTED OUTCOMES (Animated Progress)
+        ========================================= */
+        .outcomes-section {
+            padding: 120px 5%;
+            background: var(--black);
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+            align-items: center;
+        }
+
+        .outcomes-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .outcomes-image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .outcomes-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .outcomes-list {
+            list-style: none;
+        }
+
+        .outcome-item {
+            padding: 25px 0;
+            border-bottom: 1px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition-fast);
+        }
+
+        .outcome-item:hover {
+            padding-left: 10px;
+            border-color: var(--gold);
+        }
+
+        .outcome-check {
+            width: 45px;
+            height: 45px;
+            background: rgba(200, 164, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .outcome-item:hover .outcome-check {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(360deg);
+        }
+
+        .outcome-text h4 {
+            font-family: var(--font-body);
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .outcome-text p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           TESTIMONIALS (Slider)
+        ========================================= */
+        .testimonials-section {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 60px auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 20px;
+        }
+
+        .testimonial-card {
+            background: var(--black);
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 80px;
+            color: var(--gold);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            color: var(--white);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--white);
+        }
+
+        .testimonial-location {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* =========================================
+           CTA SECTION
+        ========================================= */
+        .cta-section {
+            padding: 100px 5%;
+            background: var(--black);
+            text-align: center;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 992px) {
+            .includes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .outcomes-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .outcomes-image-wrapper img {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .includes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-card {
+                min-width: 300px;
+                max-width: 300px;
+            }
+
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+
+            .testimonial-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo">SANUAJA</a>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="treatment.html">Treatments</a>
+            <a href="program.html" class="active">Programs</a>
+            <a href="packages.html">Packages</a>
+            <a href="contact.html" class="btn-primary">Book Now</a>
+        </nav>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================
+             PROGRAMS HERO
+        ========================================= -->
+        <section class="programs-hero">
+            <div class="programs-hero-bg"></div>
+            <div class="programs-hero-overlay"></div>
+            <div style="position: relative; z-index: 3; max-width: 800px; padding: 0 20px;">
+                <span class="section-subtitle reveal">Transform Your Life</span>
+                <h1 class="reveal delay-1" style="font-size: clamp(40px, 6vw, 72px); color: var(--white); margin: 20px 0;">Comprehensive <br><span style="color: var(--gold);">Wellness Programs</span></h1>
+                <p class="reveal delay-2" style="font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 30px;">Immersive, multi-day journeys designed for deep transformation and lasting vitality.</p>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PROGRAMS (Horizontal Scroll)
+        ========================================= -->
+        <section class="programs-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Our Programs</span>
+                <h2 class="section-title reveal delay-1">Choose Your Journey</h2>
+            </div>
+
+            <div class="programs-scroll-container reveal-scale">
+                <div class="programs-scroll-wrapper">
+                    <!-- Program 1 -->
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Detox Program">
+                            <span class="program-duration">5-7 Days</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Detox Program</h3>
+                            <p>Cleanse your body and mind through authentic Ayurvedic purification techniques. Eliminate toxins and restore natural balance.</p>
+                            <a href="contact.html" class="program-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Program 2 -->
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Stress Relief">
+                            <span class="program-duration">5-10 Days</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Stress Relief Program</h3>
+                            <p>Relieve stress and relax with specialized therapies designed to calm your nervous system and restore mental clarity.</p>
+                            <a href="contact.html" class="program-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Program 3 -->
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80" alt="Rejuvenation">
+                            <span class="program-duration">7-14 Days</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Rejuvenation Program</h3>
+                            <p>Rejuvenate and revitalize your body with anti-aging therapies that restore vitality and enhance natural glow.</p>
+                            <a href="contact.html" class="program-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Program 4 -->
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Weight Management">
+                            <span class="program-duration">7-21 Days</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Weight Management</h3>
+                            <p>Achieve your ideal weight and improve sleep naturally through personalized diet plans and metabolic balancing therapies.</p>
+                            <a href="contact.html" class="program-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;" class="reveal">
+                <a href="contact.html" class="btn-primary">View All Programs</a>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PROGRAM INCLUDES
+        ========================================= -->
+        <section class="includes-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">What's Included</span>
+                <h2 class="section-title reveal delay-1">Program Includes</h2>
+            </div>
+
+            <div class="includes-grid">
+                <div class="include-item reveal-scale delay-1">
+                    <div class="include-icon"><i class="fa-solid fa-spa"></i></div>
+                    <h3>Ayurvedic Treatments</h3>
+                    <p>Daily personalized therapies</p>
+                </div>
+                <div class="include-item reveal-scale delay-2">
+                    <div class="include-icon"><i class="fa-solid fa-om"></i></div>
+                    <h3>Yoga & Meditation</h3>
+                    <p>Daily mindful sessions</p>
+                </div>
+                <div class="include-item reveal-scale delay-3">
+                    <div class="include-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Personalized Diet</h3>
+                    <p>Dosha-specific meals</p>
+                </div>
+                <div class="include-item reveal-scale delay-4">
+                    <div class="include-icon"><i class="fa-solid fa-person-walking"></i></div>
+                    <h3>Wellness Activities</h3>
+                    <p>Holistic healing practices</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             EXPECTED OUTCOMES
+        ========================================= -->
+        <section class="outcomes-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Results You'll Experience</span>
+                <h2 class="section-title reveal delay-1">Expected Outcomes</h2>
+            </div>
+
+            <div class="outcomes-grid">
+                <div class="outcomes-image-wrapper reveal-left">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Wellness Outcomes">
+                </div>
+                <div class="outcomes-content reveal-right">
+                    <ul class="outcomes-list">
+                        <li class="outcome-item">
+                            <div class="outcome-check"><i class="fa-solid fa-check"></i></div>
+                            <div class="outcome-text">
+                                <h4>Better Digestion</h4>
+                                <p>Improved metabolic function and gut health</p>
+                            </div>
+                        </li>
+                        <li class="outcome-item">
+                            <div class="outcome-check"><i class="fa-solid fa-check"></i></div>
+                            <div class="outcome-text">
+                                <h4>Improved Immunity</h4>
+                                <p>Strengthened natural defense systems</p>
+                            </div>
+                        </li>
+                        <li class="outcome-item">
+                            <div class="outcome-check"><i class="fa-solid fa-check"></i></div>
+                            <div class="outcome-text">
+                                <h4>Sound Sleep</h4>
+                                <p>Restful, rejuvenating sleep patterns</p>
+                            </div>
+                        </li>
+                        <li class="outcome-item">
+                            <div class="outcome-check"><i class="fa-solid fa-check"></i></div>
+                            <div class="outcome-text">
+                                <h4>Mental Clarity</h4>
+                                <p>Enhanced focus and cognitive function</p>
+                            </div>
+                        </li>
+                        <li class="outcome-item">
+                            <div class="outcome-check"><i class="fa-solid fa-check"></i></div>
+                            <div class="outcome-text">
+                                <h4>Energy & Vitality</h4>
+                                <p>Renewed enthusiasm and life force</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             TESTIMONIALS
+        ========================================= -->
+        <section class="testimonials-section">
+            <div style="text-align: center;">
+                <span class="section-subtitle reveal">Guest Experiences</span>
+                <h2 class="section-title reveal delay-1">What Our Guests Say</h2>
+            </div>
+
+            <div class="testimonial-slider reveal-scale">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">The wellness program changed my life. I arrived feeling exhausted and left feeling completely renewed. The personalized care and authentic treatments made all the difference.</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-name">Michael</span>
+                                <span class="testimonial-location">Australia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">Best experience ever, feel so rejuvenated! The combination of Ayurvedic treatments, yoga, and organic meals created a perfect balance for my body and mind.</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-name">Sarah</span>
+                                <span class="testimonial-location">United Kingdom</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">I came for stress relief and left with a completely transformed perspective on life. The therapists are true masters of their craft, and the environment is pure paradise.</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-name">Emma</span>
+                                <span class="testimonial-location">Germany</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots" id="sliderDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             CTA SECTION
+        ========================================= -->
+        <section class="cta-section">
+            <div class="reveal">
+                <span class="section-subtitle">Begin Your Wellness Journey</span>
+                <h2 class="section-title" style="margin-bottom: 30px;">Ready to Transform Your Life?</h2>
+                <a href="contact.html" class="btn-primary">Book Your Experience</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         FOOTER
+        ========================================= -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">SANUAJA</a>
+                <p>A sanctuary of wellness where ancient Ayurvedic wisdom meets world-class luxury hospitality.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="treatment.html">Treatments</a></li>
+                    <li><a href="program.html">Programs</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+123456789"><i class="fa-solid fa-phone" style="margin-right: 8px; color: var(--gold);"></i> +123 456 789</a></li>
+                    <li><a href="mailto:info@sanuja.com"><i class="fa-solid fa-envelope" style="margin-right: 8px; color: var(--gold);"></i> info@sanuja.com</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot" style="margin-right: 8px; color: var(--gold);"></i> Serenity Valley</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(200,164,109,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); transition: var(--transition-fast);"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SANUAJA SPA. All rights reserved. Designed with <i class="fa-solid fa-heart" style="color: var(--gold);"></i> for your wellness.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Scroll Reveal Animations
+        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Testimonial Slider
+        const track = document.getElementById('testimonialTrack');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const totalSlides = dots.length;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlide].classList.add('active');
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                goToSlide(parseInt(dot.dataset.index));
+            });
+        });
+
+        // Auto-rotate slider
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToSlide(currentSlide);
+        }, 6000);
+    </script>
+</body>
+</html>
